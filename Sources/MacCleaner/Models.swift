@@ -101,6 +101,16 @@ struct VolumeStats {
     var used: Int64 { max(0, containerTotal - free) }
 }
 
+// MARK: - File browser
+
+struct FileEntry: Identifiable {
+    let path: String
+    let name: String
+    let isDir: Bool
+    var bytes: Int64?          // nil = still measuring (directories)
+    var id: String { path }
+}
+
 // MARK: - Clean result
 
 struct CleanOutcome {

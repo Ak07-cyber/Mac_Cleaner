@@ -1,7 +1,7 @@
 import SwiftUI
 
 enum SidebarTab: String, CaseIterable, Identifiable {
-    case overview, systemData, apps, free, admin, essential
+    case overview, systemData, apps, files, free, admin, essential
     var id: String { rawValue }
 
     var label: String {
@@ -9,6 +9,7 @@ enum SidebarTab: String, CaseIterable, Identifiable {
         case .overview: return "Overview"
         case .systemData: return "System Data"
         case .apps: return "Applications"
+        case .files: return "Files"
         case .free: return "Free to Clean"
         case .admin: return "Requires Admin"
         case .essential: return "Essential"
@@ -19,6 +20,7 @@ enum SidebarTab: String, CaseIterable, Identifiable {
         case .overview: return "gauge.with.needle"
         case .systemData: return "internaldrive.fill"
         case .apps: return "square.grid.2x2.fill"
+        case .files: return "folder.fill"
         case .free: return "leaf.fill"
         case .admin: return "lock.fill"
         case .essential: return "shield.fill"
@@ -29,6 +31,7 @@ enum SidebarTab: String, CaseIterable, Identifiable {
         case .overview: return NB.ink
         case .systemData: return NB.brown
         case .apps: return NB.brown
+        case .files: return NB.brown
         case .free: return NB.green
         case .admin: return NB.redInk
         case .essential: return NB.red
@@ -136,6 +139,7 @@ struct ContentView: View {
         case .overview: OverviewView(selectedTab: $tab)
         case .systemData: SystemDataView()
         case .apps: ApplicationsView()
+        case .files: FilesView()
         case .free: TierView(tier: .free)
         case .admin: TierView(tier: .admin)
         case .essential: EssentialView()
